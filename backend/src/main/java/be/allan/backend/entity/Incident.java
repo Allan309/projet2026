@@ -1,4 +1,4 @@
-package be.allan.backend.controller;
+package be.allan.backend.entity;
 import jakarta.persistence.*;
 
 @Entity
