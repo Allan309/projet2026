@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Test WebSocket incidents</h1>
+<ul id="messages"></ul>
+<script>
+  const ws = new WebSocket("ws://localhost:8080/ws/incidents");
+  ws.onopen = () => console.log("Connecté !");
+  ws.onmessage = (event) => {
+    const li = document.createElement("li");
+    li.textContent = event.data;
+    document.getElementById("messages").appendChild(li);
+  };
+</script>
+</body>
+</html>
