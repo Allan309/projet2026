@@ -29,6 +29,10 @@ function IncidentForm({ onCreated }) {
         <option value="panne_ascenseur">Panne d'ascenseur</option>
         <option value="fuite_eau">Fuite d'eau</option>
         <option value="alerte_incendie">Alerte incendie</option>
+        <option value="luminaire">Ampoule défectueuse</option>
+        <option value="nettoyage">Nettoyage - Hygiène</option>
+        <option value="degats_divers">Dégats divers</option>
+        <option value="jardin">Entretien végétation</option>
         <option value="autre">Autre</option>
       </select>
       <input
