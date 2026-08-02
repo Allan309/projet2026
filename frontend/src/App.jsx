@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import IncidentList from './components/IncidentList';
+import IncidentForm from './components/IncidentForm';
 import './App.css';
 
 function App() {
@@ -19,19 +21,18 @@ function App() {
       });
   }, []);
 
+  function handleIncidentCreated(newIncident) {
+    setIncidents(prev => [...prev, newIncident]);
+  }
+
   if (loading) return <p>Chargement...</p>;
   if (error) return <p>Erreur : {error}</p>;
 
   return (
     <div>
       <h1>Incidents de la copropriété</h1>
-      <ul>
-        {incidents.map(incident => (
-          <li key={incident.id}>
-            {incident.type} — {incident.description}
-          </li>
-        ))}
-      </ul>
+      <IncidentForm onCreated={handleIncidentCreated} />
+      <IncidentList incidents={incidents} />
     </div>
   );
 }
